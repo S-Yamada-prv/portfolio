@@ -84,9 +84,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="tech-group"><div class="tech-label">Business Tools</div><div class="tech-pills"><span class="pill">kintone（プラグイン含む）</span><span class="pill">Intra-mart</span><span class="pill">Backlog</span><span class="pill">Redmine</span><span class="pill">Git</span><span class="pill">Google Workspace</span><span class="pill">Datadog</span></div></div>
 </div>
 
-<!-- CERT -->
+<!-- WORKS -->
 <div class="wrap-alt"><div class="wi">
-  <div class="sec-title"><span class="sec-num">05</span><span class="sec-ja">資格・受講歴</span><span class="sec-en">Certifications</span></div>
+  <div class="sec-title"><span class="sec-num">05</span><span class="sec-ja">作例</span><span class="sec-en">Works</span></div>
+  <div class="works-list">
+    <div class="work">
+      <div class="work-head"><span class="work-label">個人利用</span><span class="work-title">Difyによるトレンド・ITニュース日報の自動配信</span></div>
+      <div class="work-row"><span class="work-key">課題</span><p class="work-val">自分の情報収集として、Googleトレンドと主要なIT系ニュースサイトを毎朝見て回るのに手間がかかり、見落としも出やすい。</p></div>
+      <div class="work-row"><span class="work-key">取り組み</span><p class="work-val">Difyのワークフローで「トレンド系」と「ニュース系」の2系統を並行して動かし、毎朝定時に実行。トレンドはSerpApi経由で取得し、ニュースはZenn・Qiita・ITmedia・はてなブックマーク IT・CodeZine・ZDNet Japanの6つのRSSから前日分を集めてLLMで分析・要約。配信はGoogle Apps ScriptのWebhookで行い、認証用の値や宛先はDifyの環境変数で管理。運用中に出た不具合（文字化け、HTMLの崩れ、本文の途中切れ、メールの二重送信、配信元サイトの障害など）を20件以上切り分けて恒久対策を入れ、設定手順書をv1.26まで改訂。<br>その後、ニュース系の部分をClaude Code（要約はClaude API）で作り直し、定期実行の起動は、GitHub Actionsのスケジュール機能で実行時刻のずれやスキップが起きたため、Google Apps Scriptの時間トリガーから起動する方式に切り替えた。</p></div>
+      <div class="work-row"><span class="work-key">成果</span><p class="work-val">毎朝自動で届くHTMLメールの日報と、構築・保守の手順書（トラブルシューティング付き）。送信まわりの不具合は、対策後に約2.5週間の本番監視で再発がないことを確認。</p></div>
+      <div class="tags"><span class="tag">Dify</span><span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">Google Apps Script</span><span class="tag">RSS/Atom/RDF</span><span class="tag">GitHub Actions</span><span class="tag">Claude Code</span></div>
+    </div>
+    <div class="work">
+      <div class="work-head"><span class="work-label">個人のお試し</span><span class="work-title">Dify＋Pythonによる品出し数の自動算出アプリ</span></div>
+      <div class="work-row"><span class="work-key">課題</span><p class="work-val">ホームセンターの開店前の品出し数を店員の勘で決めていて、出しすぎや不足による手戻りが起きている。</p></div>
+      <div class="work-row"><span class="work-key">取り組み</span><p class="work-val">過去の売上、天気、在庫のCSVをもとに、DifyのコードブロックのPythonとAIで商品ごとの品出し数を出すアプリを、個人的なお試しとして作った。</p></div>
+      <div class="work-row"><span class="work-key">成果</span><p class="work-val">品出し数を算出するDifyアプリ。</p></div>
+      <div class="tags"><span class="tag">Dify</span><span class="tag">Python</span><span class="tag">CSV</span></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- CERT -->
+<div class="wrap">
+  <div class="sec-title"><span class="sec-num">06</span><span class="sec-ja">資格・受講歴</span><span class="sec-en">Certifications</span></div>
   <div class="cert-list">
     <div class="cert"><span class="cert-year">1985年5月</span><span class="cert-name">普通自動車第一種運転免許</span></div>
     <details class="cert">
@@ -121,7 +142,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     <div class="cert"><span class="cert-year">2026年9月</span><span class="cert-name">生成AIによる業務自動化講座 卒業</span></div>
   </div>
-</div></div>
+</div>
 
 <!-- FOOTER -->
 <footer>

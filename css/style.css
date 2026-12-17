@@ -336,3 +336,35 @@ footer {
 /* 本文中の強調・補足 */
 .em-navy { color: var(--navy); }
 .note-muted { color: #999; }
+
+/* WORKS（作例） */
+.works-list { display: flex; flex-direction: column; gap: 18px; }
+.work {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--navy);
+  padding: 26px 26px 22px;
+}
+.work-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.work-label {
+  padding: 3px 10px;
+  background: #fef6e4;
+  border: 1px solid #ddc070;
+  font-size: 11px;
+  color: #6a4a00;
+  font-weight: 600;
+}
+.work-title {
+  font-family: "Hiragino Mincho ProN","Yu Mincho","MS Mincho",serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.work-row { display: flex; gap: 18px; margin-bottom: 10px; }
+.work-key { min-width: 64px; font-size: 12px; color: var(--gold); font-weight: 700; padding-top: 3px; }
+.work-val { font-size: 13.5px; color: var(--text-mid); line-height: 1.95; font-weight: 400; }
+.work .tags { margin-top: 14px; }
+@media (max-width: 640px) {
+  .work { padding: 22px 18px 18px; }
+  .work-row { flex-direction: column; gap: 2px; }
+}
