@@ -1,7 +1,8 @@
 :root {
   --navy: #1a2744;
   --navy-light: #243159;
-  --gold: #a07820;
+  --gold: #8a6514;
+  --gold-light: #c9a84c;
   --text: #111111;
   --text-mid: #333333;
   --text-dim: #666666;
@@ -11,6 +12,15 @@
   --tag-bg: #e8edf8;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+/* フォーカス表示（デジタル庁デザインシステム準拠。変更しない） */
+:focus-visible {
+  outline: 4px solid #000000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffd43d;
+  border-radius: 4px;
+}
 
 /* iframe に余った領域はフッター色(ネイビー)で埋める */
 html, body { background: var(--navy); }
@@ -18,8 +28,8 @@ body {
   font-family: "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
   font-weight: 400;
   color: var(--text);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 16px;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -45,11 +55,11 @@ body {
 .hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .hero-info { flex: 1; }
 .hero-label {
-  font-size: 11px;
-  letter-spacing: 0.25em;
+  font-size: 14px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #c9a84c;
-  margin-bottom: 12px;
+  color: var(--gold-light);
+  margin-bottom: 8px;
   font-weight: 500;
 }
 .hero-name-ja {
@@ -57,74 +67,75 @@ body {
   font-size: 44px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  line-height: 1.1;
-  margin-bottom: 4px;
+  line-height: 1.4;
+  margin-bottom: 0;
   -webkit-font-smoothing: subpixel-antialiased;
 }
 .hero-name-en {
-  font-size: 13px;
-  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
   letter-spacing: 0.22em;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   font-weight: 400;
 }
 .hero-tagline {
-  font-size: 13.5px;
+  font-size: 16px;
   color: rgba(255,255,255,0.88);
-  line-height: 2;
-  border-left: 2px solid #c9a84c;
+  line-height: 1.75;
+  border-left: 2px solid var(--gold-light);
   padding-left: 16px;
-  margin-bottom: 26px;
-  max-width: 480px;
+  margin-bottom: 24px;
+  max-width: 560px;
   font-weight: 400;
 }
 .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .badge {
-  padding: 6px 16px;
+  padding: 4px 16px;
   border: 1px solid rgba(201,168,76,0.55);
-  font-size: 11.5px;
+  font-size: 14px;
   color: rgba(255,255,255,0.82);
   letter-spacing: 0.06em;
   font-weight: 400;
 }
 .badge.primary {
-  background: #b8942a;
-  border-color: #b8942a;
-  color: white;
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--navy);
   font-weight: 600;
 }
 
 /* LAYOUT */
-.wrap { background: var(--bg); padding: 52px 40px; }
+.wrap { background: var(--bg); padding: 56px 40px; }
 .wrap > * { max-width: 960px; margin-left: auto; margin-right: auto; }
-.wrap-alt { background: var(--white); padding: 52px 40px; }
+.wrap-alt { background: var(--white); padding: 56px 40px; }
 .wrap-alt .wi { max-width: 960px; margin: 0 auto; }
 
 /* SECTION TITLE */
 .sec-title {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 36px;
-  padding-bottom: 14px;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding-bottom: 16px;
   border-bottom: 2px solid var(--navy);
 }
-.sec-num { font-size: 11px; letter-spacing: 0.2em; color: var(--gold); font-weight: 600; }
+.sec-num { font-size: 14px; letter-spacing: 0.2em; color: var(--gold); font-weight: 600; }
 .sec-ja {
   font-family: "Hiragino Mincho ProN","Yu Mincho","MS Mincho",serif;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
   color: var(--navy);
   letter-spacing: 0.06em;
+  line-height: 1.5;
 }
-.sec-en { font-size: 11px; color: var(--text-dim); letter-spacing: 0.15em; margin-left: auto; font-weight: 400; }
+.sec-en { font-size: 14px; color: var(--text-dim); letter-spacing: 0.08em; margin-left: auto; font-weight: 400; }
 
 /* SUMMARY */
-.summary-text { font-size: 14px; line-height: 2.1; color: var(--text-mid); font-weight: 400; }
+.summary-text { font-size: 16px; line-height: 1.75; color: var(--text-mid); font-weight: 400; }
 .summary-text strong { color: var(--navy); font-weight: 700; }
 
 /* TIMELINE */
-.timeline { position: relative; padding-left: 28px; }
+.timeline { position: relative; padding-left: 24px; }
 .timeline::before {
   content: '';
   position: absolute;
@@ -132,32 +143,33 @@ body {
   width: 1px;
   background: linear-gradient(to bottom, var(--navy), var(--border));
 }
-.tl { position: relative; margin-bottom: 44px; padding-left: 12px; }
+.tl { position: relative; margin-bottom: 48px; padding-left: 16px; }
 .tl-dot {
   position: absolute;
-  left: -24px; top: 5px;
+  left: -24px; top: 8px;
   width: 10px; height: 10px;
   border: 2px solid var(--navy);
   background: var(--bg);
   transform: rotate(45deg);
 }
 .tl-dot.now { background: var(--gold); border-color: var(--gold); }
-.tl-period { font-size: 11px; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 4px; font-weight: 600; }
+.tl-period { font-size: 14px; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 0; font-weight: 600; }
 .tl-industry {
   font-family: "Hiragino Mincho ProN","Yu Mincho","MS Mincho",serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--navy);
   letter-spacing: 0.04em;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  line-height: 1.5;
 }
-.tl-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.95; max-width: 680px; margin-bottom: 10px; font-weight: 400; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tl-desc { font-size: 16px; color: var(--text-mid); line-height: 1.75; max-width: 720px; margin-bottom: 16px; font-weight: 400; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag {
-  padding: 3px 10px;
+  padding: 0 8px;
   background: var(--tag-bg);
   border: 1px solid #c0cce8;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--navy);
   font-weight: 500;
 }
@@ -167,64 +179,64 @@ body {
 .skills-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 16px;
   justify-content: center;
 }
 .sk {
   flex: 1 1 260px;
-  max-width: calc(33.333% - 10px);
+  max-width: calc(33.333% - 11px);
   background: var(--bg);
   border: 1px solid var(--border);
   border-top: 3px solid var(--navy);
-  padding: 26px 22px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
 }
 .sk-title {
   font-family: "Hiragino Mincho ProN","Yu Mincho","MS Mincho",serif;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--navy);
   margin-bottom: 8px;
 }
-.sk-desc { font-size: 12.5px; color: var(--text-dim); line-height: 1.85; font-weight: 400; flex: 1; }
-.sk-years { font-size: 22px; color: #ccc; font-weight: 300; text-align: right; margin-top: 12px; }
+.sk-desc { font-size: 16px; color: var(--text-mid); line-height: 1.75; font-weight: 400; flex: 1; }
+.sk-years { font-size: 24px; color: var(--navy); font-weight: 400; text-align: right; margin-top: 16px; }
 
 /* TECH */
-.tech-group { margin-bottom: 26px; }
+.tech-group { margin-bottom: 32px; }
 .tech-label {
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: 14px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 10px;
-  padding-bottom: 5px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
   font-weight: 600;
 }
-.tech-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
-  padding: 4px 12px;
+  padding: 0 8px;
   background: var(--white);
   border: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-mid);
   font-weight: 400;
 }
 
 /* CERT */
-.cert-list { display: flex; flex-direction: column; gap: 10px; }
+.cert-list { display: flex; flex-direction: column; gap: 8px; }
 .cert {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 16px 22px;
+  gap: 16px;
+  padding: 16px 24px;
   background: var(--white);
   border: 1px solid var(--border);
   border-left: 3px solid var(--gold);
 }
-.cert-year { font-size: 12px; color: var(--gold); min-width: 92px; font-weight: 700; }
-.cert-name { font-size: 14px; color: var(--navy); font-weight: 600; }
+.cert-year { font-size: 14px; color: var(--gold); min-width: 96px; font-weight: 700; }
+.cert-name { font-size: 16px; color: var(--navy); font-weight: 600; }
 
 /* 資格の補足（クリックで開閉） */
 details.cert {
@@ -234,8 +246,8 @@ details.cert {
 details.cert > summary {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 16px 22px;
+  gap: 16px;
+  padding: 16px 24px;
   cursor: pointer;
   list-style: none;
 }
@@ -243,23 +255,21 @@ details.cert > summary::-webkit-details-marker { display: none; }
 details.cert > summary::after {
   content: '＋ 詳細';
   margin-left: auto;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--gold);
   font-weight: 600;
   white-space: nowrap;
 }
 details.cert[open] > summary::after { content: '－ 閉じる'; }
 .cert-detail {
-  padding: 0 22px 20px;
+  padding: 16px 24px 24px;
   border-top: 1px dashed var(--border);
-  margin-top: 2px;
-  padding-top: 16px;
 }
 .cert-detail p {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-mid);
-  line-height: 1.9;
-  margin-bottom: 12px;
+  line-height: 1.75;
+  margin-bottom: 16px;
 }
 .cert-detail p strong { color: var(--navy); }
 .radar-wrap {
@@ -267,18 +277,20 @@ details.cert[open] > summary::after { content: '－ 閉じる'; }
   gap: 24px;
   align-items: center;
   flex-wrap: wrap;
+  margin-bottom: 16px;
 }
-.radar-wrap svg { width: 300px; max-width: 100%; height: auto; flex-shrink: 0; }
-.radar-legend { font-size: 12px; color: var(--text-mid); line-height: 2; }
-.radar-legend .lg { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; }
-.radar-legend .lg.t { background: #1a2744; }
-.radar-legend .lg.a { background: #a07820; }
+.radar-wrap svg { width: 320px; max-width: 100%; height: auto; flex-shrink: 0; }
+.radar-legend { font-size: 14px; color: var(--text-mid); line-height: 1.75; }
+.radar-legend .lg { display: inline-block; width: 24px; height: 0; vertical-align: middle; margin-right: 8px; }
+.radar-legend .lg.t { border-top: 3px solid var(--navy); }
+.radar-legend .lg.a { border-top: 3px dashed var(--gold); }
+.radar-label { font-size: 16px; font-weight: 600; fill: var(--text-mid); }
 
 /* FOOTER */
 footer {
   background: var(--navy);
   color: white;
-  padding: 52px 40px 72px;
+  padding: 56px 40px 72px;
   text-align: center;
 }
 .foot-name {
@@ -286,85 +298,101 @@ footer {
   font-size: 32px;
   font-weight: 700;
   letter-spacing: 0.15em;
-  margin-bottom: 4px;
+  margin-bottom: 0;
 }
-.foot-sub { font-size: 11.5px; letter-spacing: 0.2em; color: rgba(255,255,255,0.5); margin-bottom: 30px; font-weight: 400; }
-.contact-row { display: flex; justify-content: center; gap: 40px; margin-bottom: 26px; flex-wrap: wrap; }
+.foot-sub { font-size: 14px; letter-spacing: 0.12em; color: rgba(255,255,255,0.75); margin-bottom: 32px; font-weight: 400; }
+.contact-row { display: flex; justify-content: center; gap: 40px; margin-bottom: 24px; flex-wrap: wrap; }
 .ci { text-align: center; }
-.ci-label { font-size: 9px; letter-spacing: 0.28em; color: #c9a84c; text-transform: uppercase; display: block; margin-bottom: 4px; font-weight: 600; }
-.ci-val { font-size: 13px; color: rgba(255,255,255,0.85); font-weight: 400; }
+.ci-label { font-size: 14px; letter-spacing: 0.16em; color: var(--gold-light); text-transform: uppercase; display: block; margin-bottom: 0; font-weight: 600; }
+.ci-val { font-size: 16px; color: rgba(255,255,255,0.85); font-weight: 400; }
 .remote {
   display: inline-block;
-  padding: 8px 28px;
+  padding: 8px 24px;
   border: 1px solid rgba(201,168,76,0.6);
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  color: #c9a84c;
-  margin-bottom: 30px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  margin-bottom: 32px;
   font-weight: 600;
 }
 .contact-btn {
   display: inline-block;
-  padding: 12px 40px;
-  margin-bottom: 30px;
-  background: #b8942a;
-  border: 1px solid #b8942a;
-  color: #ffffff;
-  font-size: 13px;
+  padding: 16px 40px;
+  margin-bottom: 32px;
+  background: var(--gold-light);
+  border: 1px solid var(--gold-light);
+  color: var(--navy);
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.04em;
   text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
 .contact-btn:hover {
   background: transparent;
-  color: #c9a84c;
-  border-color: #c9a84c;
+  color: var(--gold-light);
+  border-color: var(--gold-light);
 }
-.copy { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; }
+.contact-note { font-size: 14px; }
+.copy { font-size: 14px; color: rgba(255,255,255,0.75); letter-spacing: 0.08em; }
 
 @media (max-width: 900px) {
-  .sk { max-width: calc(50% - 7px); }
+  .sk { max-width: calc(50% - 8px); }
 }
 @media (max-width: 640px) {
-  .hero { flex-direction: column; padding: 32px 20px; }
-  .wrap, .wrap-alt { padding: 36px 20px; }
+  .hero { flex-direction: column; padding: 32px 16px; }
+  .wrap, .wrap-alt { padding: 40px 16px; }
+  .sec-title { flex-wrap: wrap; column-gap: 16px; row-gap: 0; margin-bottom: 32px; }
+  .sec-ja { flex: 1; }
+  .sec-en { flex-basis: 100%; }
+  .timeline { padding-left: 16px; }
+  .tl-dot { left: -16px; }
+  .timeline::before { left: 4px; }
+  .cert, details.cert > summary { flex-wrap: wrap; column-gap: 16px; row-gap: 0; padding: 16px; }
+  .cert-name { flex-basis: 100%; }
+  details.cert > summary::after { order: -1; }
+  .cert-year { order: -2; }
+  .cert-detail { padding: 16px; }
+  footer { padding: 40px 16px 56px; }
+  .contact-btn { padding: 16px 24px; }
+  .contact-note { display: block; }
   .hero-name-ja { font-size: 36px; }
   .sk { max-width: 100%; }
 }
 
 /* 本文中の強調・補足 */
 .em-navy { color: var(--navy); }
-.note-muted { color: #999; }
+.note-muted { color: var(--text-dim); }
 
 /* WORKS（作例） */
-.works-list { display: flex; flex-direction: column; gap: 18px; }
+.works-list { display: flex; flex-direction: column; gap: 16px; }
 .work {
   background: var(--bg);
   border: 1px solid var(--border);
   border-top: 3px solid var(--navy);
-  padding: 26px 26px 22px;
+  padding: 24px;
 }
-.work-head { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.work-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 16px; }
 .work-label {
-  padding: 3px 10px;
+  padding: 0 8px;
   background: #fef6e4;
   border: 1px solid #ddc070;
-  font-size: 11px;
+  font-size: 14px;
   color: #6a4a00;
   font-weight: 600;
 }
 .work-title {
   font-family: "Hiragino Mincho ProN","Yu Mincho","MS Mincho",serif;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--navy);
+  line-height: 1.5;
 }
-.work-row { display: flex; gap: 18px; margin-bottom: 10px; }
-.work-key { min-width: 64px; font-size: 12px; color: var(--gold); font-weight: 700; padding-top: 3px; }
-.work-val { font-size: 13.5px; color: var(--text-mid); line-height: 1.95; font-weight: 400; }
-.work .tags { margin-top: 14px; }
+.work-row { display: flex; gap: 16px; margin-bottom: 8px; }
+.work-key { min-width: 80px; font-size: 16px; color: var(--gold); font-weight: 700; padding-top: 0; }
+.work-val { font-size: 16px; color: var(--text-mid); line-height: 1.75; font-weight: 400; }
+.work .tags { margin-top: 16px; }
 @media (max-width: 640px) {
-  .work { padding: 22px 18px 18px; }
-  .work-row { flex-direction: column; gap: 2px; }
+  .work { padding: 24px 16px; }
+  .work-row { flex-direction: column; gap: 0; margin-bottom: 16px; }
 }
